@@ -1,0 +1,1444 @@
+<!DOCTYPE HTML>
+<html lang="ar" dir="rtl">
+<head>
+    <title>موقعي الشخصي - Portfolio</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #00d4ff;
+            --secondary-color: #0099cc;
+            --accent-color: #ff6b6b;
+            --bg-overlay: rgba(0, 10, 30, 0.6);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --text-color: #ffffff;
+            --shadow-color: rgba(0, 212, 255, 0.6);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            overflow: hidden;
+            background: #000;
+            color: var(--text-color);
+            min-height: 100vh;
+        }
+
+        /* الخلفية المتعددة الطبقات */
+        #wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* طبقة الخلفية العميقة - الصورة الرئيسية */
+        #bg-layer-1 {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            filter: brightness(0.7) contrast(1.1);
+            animation: slowZoom 30s infinite alternate ease-in-out;
+            will-change: transform;
+        }
+
+        /* طبقة الضباب المتحرك */
+        #bg-layer-2 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?q=80&w=2076&auto=format&fit=crop') center/cover no-repeat;
+            opacity: 0.4;
+            mix-blend-mode: overlay;
+            animation: floatFog 25s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        /* طبقة النجوم المتحركة */
+        #stars-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 130px 80px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #ddd, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            opacity: 0.8;
+            animation: twinkle 5s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes slowZoom {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.1) translate(-2%, -2%); }
+        }
+
+        @keyframes floatFog {
+            0%, 100% { transform: translateX(0) scale(1); opacity: 0.3; }
+            50% { transform: translateX(-5%) scale(1.05); opacity: 0.5; }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* طبقة الغلاف الداكن */
+        #overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 5, 20, 0.7) 0%,
+                rgba(0, 10, 40, 0.5) 50%,
+                rgba(0, 5, 20, 0.8) 100%
+            );
+            backdrop-filter: blur(2px);
+        }
+
+        /* طبقة الجزيئات المضيئة */
+        #particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, rgba(0,212,255,0.8) 0%, transparent 70%);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(0,212,255,0.5);
+            animation: floatUp 15s infinite linear;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% { opacity: 1; transform: scale(1); }
+            90% { opacity: 1; }
+            to {
+                transform: translateY(-100vh) translateX(100px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* أضواء سينمائية */
+        .cinematic-light {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .light-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0,212,255,0.3) 0%, transparent 70%);
+            top: -10%;
+            right: -10%;
+            animation: floatLight1 20s infinite ease-in-out;
+        }
+
+        .light-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,107,107,0.2) 0%, transparent 70%);
+            bottom: -5%;
+            left: -5%;
+            animation: floatLight2 25s infinite ease-in-out;
+        }
+
+        @keyframes floatLight1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-50px, 50px) scale(1.2); }
+        }
+
+        @keyframes floatLight2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, -30px) scale(1.1); }
+        }
+
+        /* المحتوى الرئيسي */
+        #main {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* الهيدر */
+        #header {
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(80px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 
+                0 0 20px rgba(0,212,255,0.5),
+                0 0 40px rgba(0,212,255,0.3),
+                0 0 60px rgba(0,212,255,0.1);
+            background: linear-gradient(
+                45deg, 
+                #fff 0%, 
+                var(--primary-color) 25%, 
+                #fff 50%, 
+                var(--secondary-color) 75%, 
+                #fff 100%
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 300% auto;
+            animation: shine 4s linear infinite;
+            letter-spacing: -2px;
+        }
+
+        @keyframes shine {
+            to { background-position: 300% center; }
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .subtitle span {
+            display: inline-block;
+            margin: 0 15px;
+            position: relative;
+            padding: 5px 15px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .subtitle span:hover {
+            background: rgba(0,212,255,0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,212,255,0.3);
+        }
+
+        /* تأثير الكتابة */
+        .typewriter-container {
+            margin: 30px 0 50px 0;
+            min-height: 60px;
+        }
+
+        .typewriter {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: var(--primary-color);
+            text-shadow: 0 0 20px rgba(0,212,255,0.5);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background: var(--primary-color);
+            margin-right: 8px;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* روابط التواصل */
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav ul li a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            border-radius: 50%;
+            color: var(--text-color);
+            font-size: 1.8rem;
+            text-decoration: none;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg, 
+                transparent, 
+                rgba(255,255,255,0.4), 
+                transparent
+            );
+            transition: left 0.7s;
+        }
+
+        nav ul li a:hover::before {
+            left: 100%;
+        }
+
+        nav ul li a:hover {
+            transform: translateY(-15px) scale(1.15) rotate(5deg);
+            background: rgba(0,212,255,0.2);
+            border-color: var(--primary-color);
+            box-shadow: 
+                0 20px 40px rgba(0,212,255,0.4),
+                inset 0 0 20px rgba(0,212,255,0.1);
+            color: var(--primary-color);
+        }
+
+        /* تأثير النبض المستمر */
+        .pulse-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid var(--primary-color);
+            opacity: 0;
+            animation: pulseRing 2s infinite;
+        }
+
+        nav ul li a:hover .pulse-ring {
+            animation: pulseRing 1.5s infinite;
+        }
+
+        @keyframes pulseRing {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+            100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+        }
+
+        /* الفوتر */
+        #footer {
+            position: absolute;
+            bottom: 40px;
+            width: 100%;
+            text-align: center;
+            font-size: 0.95rem;
+            opacity: 0.8;
+            animation: fadeIn 3s ease-out;
+            z-index: 10;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 0.8; }
+        }
+
+        #footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        #footer a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary-color);
+            transition: width 0.3s;
+        }
+
+        #footer a:hover::after {
+            width: 100%;
+        }
+
+        /* مشغل الموسيقى المدمج */
+        .music-indicator {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            z-index: 1000;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 12px 25px;
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .music-indicator:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px rgba(0,212,255,0.2);
+            border-color: rgba(0,212,255,0.3);
+        }
+
+        .music-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .music-icon.playing {
+            animation: pulse 1s infinite;
+        }
+
+        .music-icon.playing::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            animation: ripple 1.5s infinite;
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .music-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .music-status {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            color: var(--primary-color);
+        }
+
+        .music-track {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        /* شريط التقدم المصغر */
+        .mini-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 0 0 50px 50px;
+            overflow: hidden;
+        }
+
+        .mini-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            width: 0%;
+            transition: width 0.3s linear;
+        }
+
+        /* نافذة التحكم في الموسيقى */
+        .music-controls {
+            position: fixed;
+            top: 100px;
+            left: 30px;
+            z-index: 999;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(25px);
+            width: 320px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .music-controls.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .controls-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .controls-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .close-controls {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .close-controls:hover {
+            opacity: 1;
+        }
+
+        .album-display {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: rgba(255,255,255,0.9);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .album-display.playing {
+            animation: albumPulse 3s infinite;
+        }
+
+        @keyframes albumPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .track-details {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .track-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .track-artist {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            color: var(--primary-color);
+        }
+
+        .progress-section {
+            margin-bottom: 20px;
+        }
+
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.1s linear;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            right: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(0,212,255,0.8);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .progress-bar-container:hover .progress-fill::after {
+            opacity: 1;
+        }
+
+        .control-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .ctrl-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(0,212,255,0.2);
+            color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .play-pause-btn {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,212,255,0.4);
+        }
+
+        .play-pause-btn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 8px 30px rgba(0,212,255,0.6);
+        }
+
+        .volume-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .volume-icon {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .volume-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0,212,255,0.5);
+        }
+
+        /* رسالة الترحيب */
+        .welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .welcome-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .welcome-box {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            max-width: 500px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            transform: scale(0.9);
+            transition: transform 0.5s ease;
+        }
+
+        .welcome-overlay.active .welcome-box {
+            transform: scale(1);
+        }
+
+        .welcome-icon {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .welcome-title {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .welcome-text {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .welcome-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: #fff;
+            padding: 18px 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s;
+            font-family: 'Tajawal', sans-serif;
+            box-shadow: 0 10px 30px rgba(0,212,255,0.4);
+        }
+
+        .welcome-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0,212,255,0.6);
+        }
+
+        .mute-option {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .mute-option:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        /* تأثيرات الظهور */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .subtitle { font-size: 1rem; }
+            .subtitle span { 
+                display: block; 
+                margin: 10px auto;
+                max-width: 250px;
+            }
+            .typewriter { font-size: 1.3rem; }
+            nav ul { gap: 20px; }
+            nav ul li a {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            .music-indicator {
+                top: 20px;
+                left: 20px;
+                padding: 10px 20px;
+            }
+            .music-controls {
+                left: 50%;
+                transform: translateX(-50%) translateY(-20px);
+                width: 90%;
+                max-width: 350px;
+            }
+            .music-controls.active {
+                transform: translateX(-50%) translateY(0);
+            }
+            .welcome-box {
+                margin: 20px;
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2rem; }
+        }
+
+        /* تأثير التحميل */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-circle {
+            width: 80px;
+            height: 80px;
+            border: 3px solid transparent;
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            position: relative;
+        }
+
+        .loader-circle::before,
+        .loader-circle::after {
+            content: '';
+            position: absolute;
+            border: 3px solid transparent;
+            border-radius: 50%;
+        }
+
+        .loader-circle::before {
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border-top-color: var(--accent-color);
+            animation: spin 2s linear infinite reverse;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* تأثيرات صوتية بصرية */
+        .visualizer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 5px;
+            padding: 0 20px;
+            pointer-events: none;
+            z-index: 4;
+            opacity: 0.3;
+        }
+
+        .visualizer-bar {
+            width: 6px;
+            background: linear-gradient(to top, var(--primary-color), transparent);
+            border-radius: 3px 3px 0 0;
+            transition: height 0.1s ease;
+            animation: visualizer 1s ease-in-out infinite;
+        }
+
+        @keyframes visualizer {
+            0%, 100% { height: 20px; }
+            50% { height: 60px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- شاشة التحميل -->
+    <div class="loader" id="loader">
+        <div class="loader-circle"></div>
+    </div>
+
+    <!-- رسالة الترحيب -->
+    <div class="welcome-overlay" id="welcomeOverlay">
+        <div class="welcome-box">
+            <div class="welcome-icon">
+                <i class="fas fa-music"></i>
+            </div>
+            <h2 class="welcome-title">مرحباً بك!</h2>
+            <p class="welcome-text">
+                اضغط على الزر أدناه لتفعيل الموسيقى والاستمتاع بتجربة صوتية مميزة
+            </p>
+            <button class="welcome-btn" id="startBtn">
+                <i class="fas fa-play" style="margin-left: 10px;"></i>
+                تشغيل الموسيقى
+            </button>
+            <div class="mute-option" id="muteOption">
+                الدخول بدون صوت
+            </div>
+        </div>
+    </div>
+
+    <div id="wrapper">
+        <!-- طبقات الخلفية العميقة -->
+        <div id="bg-layer-1"></div>
+        <div id="bg-layer-2"></div>
+        <div id="stars-layer"></div>
+
+        <!-- أضواء سينمائية -->
+        <div class="cinematic-light light-1"></div>
+        <div class="cinematic-light light-2"></div>
+
+        <!-- طبقة الجزيئات -->
+        <div id="particles"></div>
+
+        <!-- طبقة الغلاف -->
+        <div id="overlay"></div>
+
+        <!-- المحتوى الرئيسي -->
+        <div id="main">
+            <header id="header">
+                <h1 class="reveal">Hussein Y AL- Saeedie</h1>
+                <p class="subtitle reveal">
+                    <span>مطور ويب</span>
+                    <span>مصمم UI/UX</span>
+                    <span>مبدع تقني</span>
+                </p>
+
+                <div class="typewriter-container reveal">
+                    <div class="typewriter">
+                        <span id="typed-text"></span>
+                        <span class="cursor"></span>
+                    </div>
+                </div>
+
+                <nav>
+                    <ul>
+                        <li class="reveal">
+                            <a href="https://x.com/Mandexz3" target="_blank" title="X">
+                                <div class="pulse-ring"></div>
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </li>
+                        <li class="reveal">
+                            <a href="https://www.facebook.com/share/1725YSuNuq/" target="_blank" title="فيسبوك">
+                                <div class="pulse-ring"></div>
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                        </li>
+                        <li class="reveal">
+                            <a href="https://www.instagram.com/2_._d1?igsh=bmxkdnhlNmJnYWls" target="_blank" title="إنستغرام">
+                                <div class="pulse-ring"></div>
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </li>
+                        <li class="reveal">
+                            <a href="https://github.com/Mandexz" target="_blank" title="GitHub">
+                                <div class="pulse-ring"></div>
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </li>
+                        <li class="reveal">
+                            <a href="https://www.linkedin.com/in/hussein-al-saeedie-84b5b42b7?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" title="لينكد إن">
+                                <div class="pulse-ring"></div>
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </li>
+                        <li class="reveal">
+                            <a href="mailto:mandexz18@gmail.com" title="البريد الإلكتروني">
+                                <div class="pulse-ring"></div>
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </header>
+
+            <footer id="footer">
+                <span class="copyright">
+                    &copy; 2026 جميع الحقوق محفوظة | تصميم وتطوير 
+                    <a href="#">Hussein Y AL- Saeedie</a>
+                </span>
+            </footer>
+        </div>
+    </div>
+
+    <!-- مؤشر الموسيقى -->
+    <div class="music-indicator" id="musicIndicator">
+        <div class="music-icon" id="musicIcon">
+            <i class="fas fa-music"></i>
+        </div>
+        <div class="music-info">
+            <span class="music-status">جاري التشغيل</span>
+            <span class="music-track" id="miniTrack">Midnight City</span>
+        </div>
+        <div class="mini-progress">
+            <div class="mini-progress-bar" id="miniProgress"></div>
+        </div>
+    </div>
+
+    <!-- نافذة التحكم في الموسيقى -->
+    <div class="music-controls" id="musicControls">
+        <div class="controls-header">
+            <span class="controls-title">المشغل</span>
+            <button class="close-controls" id="closeControls">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="album-display" id="albumDisplay">
+            <i class="fas fa-music"></i>
+        </div>
+
+        <div class="track-details">
+            <div class="track-title" id="trackTitle">Midnight City</div>
+            <div class="track-artist" id="trackArtist">M83</div>
+        </div>
+
+        <div class="progress-section">
+            <div class="time-display">
+                <span id="currentTime">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+            <div class="progress-bar-container" id="progressContainer">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="control-buttons">
+            <button class="ctrl-btn" id="prevTrack" title="السابق">
+                <i class="fas fa-step-backward"></i>
+            </button>
+            <button class="ctrl-btn play-pause-btn" id="playPauseBtn" title="تشغيل/إيقاف">
+                <i class="fas fa-pause"></i>
+            </button>
+            <button class="ctrl-btn" id="nextTrack" title="التالي">
+                <i class="fas fa-step-forward"></i>
+            </button>
+        </div>
+
+        <div class="volume-section">
+            <i class="fas fa-volume-up volume-icon"></i>
+            <input type="range" class="volume-slider" id="volumeControl" min="0" max="100" value="70">
+        </div>
+    </div>
+
+    <!-- عنصر الصوت -->
+    <audio id="audioPlayer" preload="auto"></audio>
+
+    <!-- Visualizer -->
+    <div class="visualizer" id="visualizer"></div>
+
+    <script>
+        // قائمة الأغاني - يمكنك تغيير الروابط هنا
+        const playlist = [
+            {
+                title: 'Midnight City',
+                artist: 'M83',
+                // استبدل هذا الرابط برابط أغنيتك المباشر
+                url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+                color: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+            },
+            {
+                title: 'Nightcall',
+                artist: 'Kavinsky',
+                url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+                color: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'
+            },
+            {
+                title: 'Starboy',
+                artist: 'The Weeknd',
+                url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+                color: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'
+            }
+        ];
+
+        let currentTrackIndex = 0;
+        let isPlaying = false;
+        let isMuted = false;
+
+        const audio = document.getElementById('audioPlayer');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const prevTrack = document.getElementById('prevTrack');
+        const nextTrack = document.getElementById('nextTrack');
+        const progressFill = document.getElementById('progressFill');
+        const progressContainer = document.getElementById('progressContainer');
+        const currentTimeEl = document.getElementById('currentTime');
+        const durationEl = document.getElementById('duration');
+        const volumeControl = document.getElementById('volumeControl');
+        const albumDisplay = document.getElementById('albumDisplay');
+        const trackTitle = document.getElementById('trackTitle');
+        const trackArtist = document.getElementById('trackArtist');
+        const miniTrack = document.getElementById('miniTrack');
+        const miniProgress = document.getElementById('miniProgress');
+        const musicIcon = document.getElementById('musicIcon');
+
+        // عناصر الواجهة
+        const welcomeOverlay = document.getElementById('welcomeOverlay');
+        const startBtn = document.getElementById('startBtn');
+        const muteOption = document.getElementById('muteOption');
+        const musicIndicator = document.getElementById('musicIndicator');
+        const musicControls = document.getElementById('musicControls');
+        const closeControls = document.getElementById('closeControls');
+
+        // إنشاء أعمدة Visualizer
+        function createVisualizer() {
+            const visualizer = document.getElementById('visualizer');
+            for (let i = 0; i < 30; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'visualizer-bar';
+                bar.style.animationDelay = `${i * 0.1}s`;
+                bar.style.height = '20px';
+                visualizer.appendChild(bar);
+            }
+        }
+
+        // تحميل الأغنية
+        function loadTrack(index) {
+            currentTrackIndex = index;
+            audio.src = playlist[index].url;
+            trackTitle.textContent = playlist[index].title;
+            trackArtist.textContent = playlist[index].artist;
+            miniTrack.textContent = playlist[index].title;
+            albumDisplay.style.background = playlist[index].color;
+            progressFill.style.width = '0%';
+            miniProgress.style.width = '0%';
+        }
+
+        // تشغيل/إيقاف
+        function togglePlay() {
+            if (isPlaying) {
+                audio.pause();
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                musicIcon.classList.remove('playing');
+                albumDisplay.classList.remove('playing');
+                document.querySelectorAll('.visualizer-bar').forEach(bar => {
+                    bar.style.animationPlayState = 'paused';
+                });
+            } else {
+                audio.play();
+                playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                musicIcon.classList.add('playing');
+                albumDisplay.classList.add('playing');
+                document.querySelectorAll('.visualizer-bar').forEach(bar => {
+                    bar.style.animationPlayState = 'running';
+                });
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // الأغنية السابقة
+        function prevSong() {
+            currentTrackIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
+            loadTrack(currentTrackIndex);
+            if (isPlaying) audio.play();
+        }
+
+        // الأغنية التالية
+        function nextSong() {
+            currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+            loadTrack(currentTrackIndex);
+            if (isPlaying) audio.play();
+        }
+
+        // تحديث شريط التقدم
+        function updateProgress() {
+            const { currentTime, duration } = audio;
+            if (duration) {
+                const progressPercent = (currentTime / duration) * 100;
+                progressFill.style.width = `${progressPercent}%`;
+                miniProgress.style.width = `${progressPercent}%`;
+
+                currentTimeEl.textContent = formatTime(currentTime);
+                durationEl.textContent = formatTime(duration);
+            }
+        }
+
+        // تنسيق الوقت
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // تعيين التقدم عند النقر
+        function setProgress(e) {
+            const width = this.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audio.duration;
+            if (duration) {
+                audio.currentTime = (clickX / width) * duration;
+            }
+        }
+
+        // الأحداث
+        playPauseBtn.addEventListener('click', togglePlay);
+        prevTrack.addEventListener('click', prevSong);
+        nextTrack.addEventListener('click', nextSong);
+        audio.addEventListener('timeupdate', updateProgress);
+        audio.addEventListener('ended', nextSong);
+        progressContainer.addEventListener('click', setProgress);
+
+        // التحكم في الصوت
+        volumeControl.addEventListener('input', (e) => {
+            audio.volume = e.target.value / 100;
+        });
+
+        // فتح/إغلاق نافذة التحكم
+        musicIndicator.addEventListener('click', () => {
+            musicControls.classList.add('active');
+        });
+
+        closeControls.addEventListener('click', () => {
+            musicControls.classList.remove('active');
+        });
+
+        // بدء التشغيل
+        function startMusic() {
+            welcomeOverlay.classList.remove('active');
+            setTimeout(() => {
+                welcomeOverlay.style.display = 'none';
+            }, 500);
+
+            audio.volume = 0.7;
+            togglePlay();
+        }
+
+        // الدخول بدون صوت
+        function enterMuted() {
+            isMuted = true;
+            welcomeOverlay.classList.remove('active');
+            setTimeout(() => {
+                welcomeOverlay.style.display = 'none';
+            }, 500);
+        }
+
+        startBtn.addEventListener('click', startMusic);
+        muteOption.addEventListener('click', enterMuted);
+
+        // تأثير الكتابة التلقائية
+        const texts = [
+            'أصمم تجارب رقمية لا تُنسى',
+            'أحول الأفكار إلى واقع ملموس',
+            'أبدع حلولاً تقنية مبتكرة',
+            'لنبني شيئاً رائعاً معاً!'
+        ];
+
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typedTextElement = document.getElementById('typed-text');
+
+        function typeWriter() {
+            const currentText = texts[textIndex];
+
+            if (isDeleting) {
+                typedTextElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typedTextElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 30 : 80;
+
+            if (!isDeleting && charIndex === currentText.length) {
+                typeSpeed = 2500;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(typeWriter, typeSpeed);
+        }
+
+        // إنشاء جزيئات متحركة
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 80;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.opacity = Math.random() * 0.6 + 0.2;
+                const size = Math.random() * 6 + 2;
+                particle.style.width = particle.style.height = size + 'px';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // تأثير الظهور التدريجي
+        function revealElements() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach((element, index) => {
+                setTimeout(() => {
+                    element.classList.add('active');
+                }, index * 300);
+            });
+        }
+
+        // تأثير Parallax مع الماوس
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            const bg1 = document.getElementById('bg-layer-1');
+            const bg2 = document.getElementById('bg-layer-2');
+
+            bg1.style.transform = `scale(1.05) translate(${(x - 0.5) * 20}px, ${(y - 0.5) * 20}px)`;
+            bg2.style.transform = `translate(${(x - 0.5) * 40}px, ${(y - 0.5) * 40}px)`;
+        });
+
+        // تهيئة الصفحة
+        window.addEventListener('load', () => {
+            createParticles();
+            createVisualizer();
+            loadTrack(0);
+
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+                welcomeOverlay.classList.add('active');
+                revealElements();
+                setTimeout(typeWriter, 1500);
+            }, 1500);
+        });
+
+        // منع التمرير على الجوال
+        window.ontouchmove = function() { return false; }
+        window.onorientationchange = function() { 
+            document.body.scrollTop = 0; 
+        }
+
+        console.log('%c🎵 موقع موسيقي تفاعلي', 'color: #00d4ff; font-size: 24px; font-weight: bold;');
+        console.log('%cاضغط على "تشغيل الموسيقى" للاستمتاع بالتجربة', 'color: #fff; font-size: 14px;');
+    </script>
+</body>
+</html>
